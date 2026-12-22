@@ -1,0 +1,13 @@
+.env
+.gradle/
+build/
+.musicbot.pid
+.lavalink.pid
+.lavalink-password
+musicbot.log
+lavalink.log
+lavalink/application.yml
+lavalink/application.yml.backup
+lavalink/Lavalink.jar
+lavalink/plugins/*.jar
+uptime_history.json

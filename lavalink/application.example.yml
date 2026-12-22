@@ -1,0 +1,52 @@
+server:
+  port: 2333
+  address: 127.0.0.1
+
+lavalink:
+  plugins:
+    - dependency: "dev.lavalink.youtube:youtube-plugin:2be8e542d3f6f178e048dca565892684c2e40177"
+      snapshot: true
+  server:
+    password: ${LAVALINK_PASSWORD}
+
+    sources:
+      youtube: false
+      soundcloud: true
+
+    playerUpdateInterval: 1
+    bufferDurationMs: 400
+    opusEncodingQuality: 10
+    resamplingQuality: LOW
+    trackStuckThresholdMs: 10000
+    useSeekGhosting: true
+    soundcloudSearchEnabled: true
+    gc-warnings: false
+
+plugins:
+  youtube:
+    enabled: true
+    allowSearch: true
+    allowDirectVideoIds: true
+    allowDirectPlaylistIds: true
+    remoteCipher:
+      url: "http://127.0.0.1:8001/"
+      userAgent: "musicbot-lavalink"
+    clients:
+      - ANDROID_VR
+      - IOS
+      - ANDROID_MUSIC
+      - MWEB
+      - WEB
+      - WEBEMBEDDED
+
+metrics:
+  prometheus:
+    enabled: false
+
+logging:
+  file:
+    max-history: 14
+    max-size: 1MB
+  level:
+    root: INFO
+    lavalink: INFO

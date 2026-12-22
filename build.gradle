@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'com.musicbot'
+version = '1.0-SNAPSHOT'
+
+sourceCompatibility = 17
+targetCompatibility = 17
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['.']
+            include 'Main.java'
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url 'https://maven.lavalink.dev/releases'
+    }
+}
+
+dependencies {
+    implementation 'net.dv8tion:JDA:6.3.1'
+    implementation 'dev.arbjerg:lavalink-client:3.4.0'
+    implementation 'com.google.code.gson:gson:2.11.0'
+    implementation 'ch.qos.logback:logback-classic:1.4.11'
+}
+
+application {
+    mainClass = 'com.musicbot.Main'
+}
+
+shadowJar {
+    archiveBaseName.set('musicbot')
+    archiveClassifier.set('')
+    archiveVersion.set('')
+    mergeServiceFiles()
+}

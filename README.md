@@ -1,17 +1,17 @@
 # NABLA 음악봇
 
-## Java 기반 디스코드 음악봇입니다.
+### Java 기반 디스코드 음악봇입니다.
 
 # 요구 사항
 
-## Java 17+ | Docker | Discord 봇 토큰
+### Java 17+ | Docker | Discord 봇 토큰
 
 ### 봇 토큰은 .env.example 파일을 참고하여 .env 파일을 작성하세요.
 
 ## 설치 방법
-## 1. Docker 설치
-## 2. Docker 설치후 github에서 해당 리퍼지토리를 클론합니다.
-## 3. .env 파일을 작성한뒤 ./bot.sh start로 Java 파일 빌드 및 실행을 합니다.
+### 1. Docker 설치
+### 2. Docker 설치후 github에서 해당 리퍼지토리를 클론합니다.
+### 3. .env 파일을 작성한뒤 ./bot.sh start로 Java 파일 빌드 및 실행을 합니다.
 
 ## 명령어
 ### !입장 : 봇을 음성채널에 입장시킵니다.

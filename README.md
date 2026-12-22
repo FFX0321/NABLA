@@ -1,46 +1,37 @@
-# Music Bot
+# NABLA 음악봇
 
-Discord music bot using Java 17+ and Lavalink. On Linux or macOS, `bot.sh` prepares the runtime files and starts Lavalink and the bot.
+## Java 기반 디스코드 음악봇입니다.
 
-## First run
+# 요구 사항
 
-1. Install Java 17 or later, Docker Engine, and Docker Compose support from the Docker CLI.
-2. Make sure `java` and `docker` are available to your user.
-3. Copy `.env.example` to `.env` and set `DISCORD_TOKEN`.
-4. Run:
+## Java 17+ | Docker | Discord 봇 토큰
 
-```sh
-chmod +x bot.sh
-./bot.sh start
-```
+### 봇 토큰은 .env.example 파일을 참고하여 .env 파일을 작성하세요.
 
-The script downloads Lavalink when its JAR is missing, starts yt-cipher in a local Docker container, copies the example Lavalink configuration when needed, and builds the bot with the Gradle Wrapper. The Wrapper downloads its Gradle distribution and dependencies. Lavalink downloads its configured YouTube plugin when it starts. Each fresh start or restart creates a new private Lavalink password and passes it to both processes. yt-cipher is bound to localhost on port 8001 and is stopped with the bot.
+## 설치 방법
+## 1. Docker 설치
+## 2. Docker 설치후 github에서 해당 리퍼지토리를 클론합니다.
+## 3. .env 파일을 작성한뒤 ./bot.sh start로 Java 파일 빌드 및 실행을 합니다.
 
-The first run needs an internet connection. Review `lavalink/application.yml` if you need to customize Lavalink settings; it is intentionally excluded from Git.
+## 명령어
+### !입장 : 봇을 음성채널에 입장시킵니다.
+### !재생 <음악> : 음악 재생합니다.
+### !일시정지 : 음악을 일시정지합니다.
+### !재개 : 음악을 다시 재생합니다.
+### !스킵 : 음악을 스킵합니다.
+### !볼륨 <0-100>: 음악 볼륨을 조절합니다.
+### !현재곡 : 현재 재생중인 음악을 확인합니다.
+### !대기열 : 대기열을 확인합니다.
+### !반복 <한곡 | 전체 | 끄기>: 반복 모드를 설정합니다.
+### !퇴장 : 봇을 음성채널에서 퇴장시킵니다.
 
-## Manage
+## 관리 명령어
+### ./bot.sh start : 봇을 시작합니다.
+### ./bot.sh stop : 봇을 종료합니다.
+### ./bot.sh restart : 봇을 재시작합니다.
+### ./bot.sh build : 봇을 빌드합니다.
+### ./bot.sh logs : 봇의 로그를 확인합니다.
 
-```sh
-./bot.sh status
-./bot.sh logs
-./bot.sh restart
-./bot.sh stop
-```
-
-`bot.sh` is for Linux/macOS. On Windows, run `gradlew.bat shadowJar`, then start Lavalink and the bot with Java. Keep `.env`, downloaded JAR files, logs, build output, and local Lavalink settings out of Git.
-
-## Commands
-
-Use these in a text channel the bot can read. Join a voice channel before playing music.
-
-| Command | Function |
-| --- | --- |
-| `!입장` | Join your voice channel |
-| `!재생 <search or URL>` | Play or enqueue music |
-| `!스킵` | Skip the current track |
-| `!일시정지` / `!재개` | Pause or resume |
-| `!현재곡` | Show the current track |
-| `!대기열` | Show the queue |
-| `!볼륨 <0-100>` | Set volume |
-| `!반복 <모드>` | Set repeat mode |
-| `!퇴장` | Leave the voice channel |
+# 봇 토큰을 절대 공개하지 마세요.
+# 안정적인 재생을 위해 WiFi 환경이 아닌 유선 인터넷 환경에서 사용하는것이 좋습니다.
+# 모든 테스트는 리눅스 Debian 13 환경에서 진행되었습니다.

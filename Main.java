@@ -157,6 +157,7 @@ public class Main extends ListenerAdapter {
         long botUserId = Helpers.getUserIdFromToken(token);
         LavalinkClient lavalink = new LavalinkClient(botUserId);
         lavalink.getLoadBalancer().addPenaltyProvider(new VoiceRegionPenaltyProvider());
+        registerLavalinkListeners(lavalink);
 
         NodeOptions nodeOptions = new NodeOptions.Builder()
                 .setName("local-node")
